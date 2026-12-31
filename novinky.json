@@ -1,6 +1,19 @@
 [
  {
   "dne": "2026-12-31",
+  "cas": "18:00",
+  "nazev": "Rakovník v roce 2027, parčík u letního kina a tabule Ghetto",
+  "body": [
+   "Současnost v modelu je teď rok 2027. Co se opravdu stalo v roce 2026, zůstalo u svého roku.",
+   "Konec Grillovy ulice, parčík u letního kina a ulička V Brance jsou nově vymodelované podle fotek z konce prosince: domy, dlažba, zídky, ploty, lampy i květináče.",
+   "Letní kino má betonový vstup s nápisem, plechová vrata a bílou zeď. Vzniklo na přelomu 50. a 60. let, dřív ho v modelu nenajdeš.",
+   "Tabule Ghetto stojí na svém místě a má celý skutečný text. Přečteš si ho přímo na ní, v kartě, nebo si ho necháš předčítat.",
+   "Mezi domy číslo I a II stojí do začátku 20. století dřevěná vrata, kterými se do ghetta vcházelo.",
+   "Bývalá židovská škola stojí přesně podle katastru a dům U Samsona i dům čp. 229 mají správné střechy a fasády."
+  ]
+ },
+ {
+  "dne": "2026-12-31",
   "cas": "16:08",
   "nazev": "Modlitba v první misi, uličky ghetta a průchod U Samsona",
   "body": [
