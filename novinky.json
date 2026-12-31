@@ -1,6 +1,20 @@
 [
  {
   "dne": "2026-12-31",
+  "cas": "23:38",
+  "nazev": "Poštovní ulice, domy na náměstí a fotbal v kleci",
+  "body": [
+   "Poštovní ulice je postavená dům od domu a přibyl v ní chybějící dům. Osmnáct domů na náměstí a v okolí má skutečná průčelí s okny, římsami a výklady.",
+   "Finanční úřad, Česká chalupa a dům U Bílého lva jsou přepracované. U Bílého lva projdeš průchodem do dvora.",
+   "Sportovní klec na sídlišti má rozměry podle leteckého snímku a dvě otevřené branky. Vejdi dovnitř a kopej do míče, gól ti hra ohlásí.",
+   "První mise končí rozhovorem s Ludmilou, ve kterém si vybíráš odpovědi.",
+   "Každá mise má vlastní hudbu.",
+   "Dělnický dům po výbuchu: auta už nestojí v plotě a po sutinách nikdo nechodí.",
+   "Ve městě je o čtvrtinu méně chodců a o desetinu méně aut."
+  ]
+ },
+ {
+  "dne": "2026-12-31",
   "cas": "20:07",
   "nazev": "Oprava: mise po filmu zase pokračují",
   "body": [
