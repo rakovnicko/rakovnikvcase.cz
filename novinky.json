@@ -1,6 +1,19 @@
 [
  {
   "dne": "2026-12-31",
+  "cas": "19:58",
+  "nazev": "Hudba na mapě, lepší začátek hry a nápovědy",
+  "body": [
+   "Hudba z úvodní stránky hraje dál i na mapě a vypneš ji stejným tlačítkem. Prohlížeč ji pustí nejpozději po prvním kliknutí.",
+   "Hra začíná na chodníku u Mariánského sloupu, kousek od Ludmily, takže nebrzdíš auta. Karta sloupu se otevře až klávesou F, na telefonu klepnutím na štítek.",
+   "Ludmile můžeš odpovědět „Pomůžu ti později“. Počká u sloupu a mise začne, až ji znovu oslovíš.",
+   "Při prvním otevření pasu ti hra ukáže šipku s časovou osou. Další nápověda vysvětlí, že modrý puntík na mapce je památka, ke které máš jít.",
+   "Tlačítko F je vždy uprostřed dole a žádné okno ho nepřekrývá.",
+   "Chodci obcházejí Mariánský sloup a už neprocházejí řetězy. Z úvodu zmizel v současnosti štítek Dělnického domu, který už nestojí."
+  ]
+ },
+ {
+  "dne": "2026-12-31",
   "cas": "18:05",
   "nazev": "Dukelských hrdinů: Coop, věžáky a Dům osvěty podle fotek",
   "body": [
