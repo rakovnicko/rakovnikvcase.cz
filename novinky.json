@@ -1,6 +1,22 @@
 [
  {
   "dne": "2027-01-01",
+  "cas": "10:20",
+  "nazev": "XP a úrovně, mluvený úvod a ikonky na mapce",
+  "body": [
+   "Místo měny se teď sbírají jen XP. Pruh u mapky ukazuje úroveň a kolik chybí do další. Nejvíc XP je za mise, další získáš u památek za objevení, za každé další století a za otázku.",
+   "Každá nová úroveň odemkne rámeček do pasu nebo pohlednici. Kdo už hru hrál, má XP přepočítané a o nic nepřišel.",
+   "Na začátku si zvolíš postavu i jméno a hra tě jím osloví.",
+   "Úvodní stránka hraje hudbu a zastaví se u pěti milníků: 1119, 1252, 1872, 1926 a 2027. Růst města při vstupu do hry doprovází vypravěč s titulky.",
+   "Na mapce mají místa vlastní ikonky: hospody, kavárny, jóga, školy, hřiště, sochy a další.",
+   "Zápis do pasu, informace a stěžování jsou teď jasně oddělené a nabízejí se až u vchodu nebo zblízka u sochy.",
+   "Mise víc navádějí: po každém kroku vidíš, kam jít dál. Ludmila volá na telefon, který postava drží u ucha, a chybějící věty jsou namluvené.",
+   "U výlohy lékárny na náměstí si přehraješ nehodu z roku 2025.",
+   "Auta už nestojí ve zdech a tlačítka se nepřekrývají ani u sportů."
+  ]
+ },
+ {
+  "dne": "2027-01-01",
   "cas": "07:52",
   "nazev": "Stránka Novinky a připomínky s potvrzeným e-mailem",
   "body": [
