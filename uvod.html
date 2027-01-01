@@ -10500,11 +10500,11 @@ function plamenaci(S,{maly,stavitel,pridejCas,kameny,FO,KAR}){const {THREE,hgt,l
  KAR.push({n:'Kašna po plameňácích',x:sv(.75,0)[0],y:sv(.75,0)[1],deg,hl:4,hw:2.5,h:1.2,od:PLAM.ptaci,do_:PLAM.do_,j:2,poh:{d:15,az:352,el:14,z:.9},t:'Plameňáci od sochaře Františka Radvana tu vydrželi jen pár let. Někdy v sedmdesátých letech je odvezli a zůstala po nich samotná kašna. V roce 1990 ustoupila podstavci nového Masaryka. Přesný rok, kdy plameňáci zmizeli, neznáme.',o:'asi 1975 až 1990'},{n:'Fontána s plameňáky',x:sv(.75,0)[0],y:sv(.75,0)[1],deg,hl:4,hw:2.5,h:2.4,od:PLAM.od,do_:PLAM.ptaci,j:2,poh:{d:15,az:352,el:14,z:.9},t:'Nízká fontána z hrubých kamenů stála v parku v letech 1969 až 1990. Uprostřed byli na podstavci dva bílí umělohmotní plameňáci, jeden s hlavou vzhůru a druhý skloněný k vodě, a voda stříkala z trubkového prstence kolem nich. Podobu známe ze dvou dobových fotek, rozměry jsou odhad.',o:'od léta 1969, asi do roku 1975'});}
 
 return {PLAM,plamenaci};})();
-const MOD_pomnik_tgm=(()=>{"use strict";const MISTO={x:-114.6,y:-21.8,deg:-8.5},
- DOBY={vaza:[1908,1930.187],kamen:[1930.187,1930.55],podst1:[1930.55,1940.482],v:[1941.55,1945.352],podst2:[1946.27,1953.33],spodek:[1990.82,1991.33],podst3:[1991.33,1997.682]};
+const MOD_pomnik_tgm=(()=>{"use strict";const MISTO={x:-114.6,y:-21.8,deg:-8.5},MISTO_V={x:-118.6,y:-43.3,deg:-8.5},
+ DOBY={vaza:[1908,1930.187],kamen:[1930.187,1930.55],podst1:[1930.55,1940.482],v:[1941.55,1944.99],podst2:[1946.27,1953.33],spodek:[1990.82,1991.33],podst3:[1991.33,1997.682]};
 function pomnikTGM(S,{maly,stavitel,pridejCas,KAR}){const {THREE,hgt,lin}=S,tOf=S.tOf0,{x:X,y:Y,deg}=MISTO,Z=hgt(X,Y),PI=Math.PI,
  ZU=[4,190,190,186],ZS=[4,172,171,166],PI_=[4,112,112,110],CER=[4,166,92,58],CET=[4,132,70,44],GLA=[7,188,150,92],BI=[0,236,233,224],BIS=[0,206,202,192];
- const postav=(f,[a,b],lim=maly?600:1300)=>{const s=stavitel(THREE,lin).otoc(X,Y,Z,deg);f(s);s.volne();pridejCas(s,tOf(a),tOf(b),X,Y,4,lim);};
+ const postav=(f,[a,b],lim=maly?600:1300,{x,y,deg:g}=MISTO)=>{const s=stavitel(THREE,lin).otoc(x,y,hgt(x,y),g);f(s);s.volne();pridejCas(s,tOf(a),tOf(b),x,y,4,lim);};
  const soustr=(s,L,k,n=maly?18:30)=>{const N=L.map((p,i)=>{const a=L[Math.max(0,i-1)],b=L[Math.min(L.length-1,i+1)],dr=b[0]-a[0],dz=b[1]-a[1],l=Math.hypot(dr,dz)||1;return [dz/l,-dr/l];}),q=(i,j)=>{const a=j/n*2*PI,c=Math.cos(a),e=Math.sin(a);return [[L[i][0]*c,L[i][0]*e,L[i][1]],[N[i][0]*c,N[i][0]*e,N[i][1]]];};
   for(let i=0;i<L.length-1;i++)for(let j=0;j<n;j++){const A=q(i,j),B=q(i,j+1),C=q(i+1,j+1),D=q(i+1,j);s.quadn(A[0],B[0],C[0],D[0],A[1],B[1],C[1],D[1],typeof k==='function'?k(i):k);}};
  const kv=(s,a,b,z0,z1,k,zk=0)=>{const P=[[-a,-b],[a,-b],[a,b],[-a,b]],Q=P.map(([x,y])=>[x*(1-zk),y*(1-zk)]),e=.014,V=Q.map(([x,y])=>[x-Math.sign(x)*e,y-Math.sign(y)*e]);for(let i=0;i<4;i++){const j=(i+1)%4;s.quad([...P[i],z0],[...P[j],z0],[...Q[j],z1-e],[...Q[i],z1-e],k,[.7,.7,1,1]);s.quad([...Q[i],z1-e],[...Q[j],z1-e],[...V[j],z1],[...V[i],z1],k);}s.plocha(V,z1,k);};
@@ -10519,16 +10519,19 @@ function pomnikTGM(S,{maly,stavitel,pridejCas,KAR}){const {THREE,hgt,lin}=S,tOf=
  const P1=s=>{kv(s,1.72,1.5,-.6,.28,ZS);kv(s,.64,.62,.28,3.02,ZU,.035);kv(s,.52,.50,3.02,3.12,[1,54,47,38]);},spod=s=>{kv(s,1.55,1.5,-.6,.17,ZS);kv(s,.76,.72,.17,.80,ZU);},P2=s=>{spod(s);kv(s,.62,.60,.80,3.02,ZU);};
  postav(P1,DOBY.podst1);napis(DOBY.podst1,.95,2.95,1.14,-.632,1);postav(s=>{P2(s);kv(s,.50,.47,3.02,3.12,[1,54,47,38]);},DOBY.podst2);napis(DOBY.podst2,1.0,2.95,1.14,-.606,1);
  postav(s=>{for(const [x,y,r] of[[0,-.98,.30]]){for(let i=0;i<26;i++){const a=i/26*2*PI;s.koule([x+r*Math.cos(a),y-.05-.10*Math.sin(a),.50+r*Math.sin(a)],.085,[13,...[[48,84,40],[62,100,46],[40,72,36]][i%3]],3);}for(let i=0;i<5;i++)s.koule([x-.12+.06*i,y-.06,.24+.02*(i%2)],.05,[13,190,48,52],3);}},[DOBY.podst2[0]+.085,DOBY.podst2[0]+.25]);
- postav(s=>{kv(s,1.25,.62,-.3,.30,[9,120,92,64]);kv(s,.80,.46,.30,.52,BIS);const d=.24,W=.30,H=4.3,x1=1.28;for(const r of[-1,1]){const a=[r*-.02,.50],b=[r*x1,H],L=[[a[0]-W,a[1]],[a[0]+W,a[1]],[b[0]+W*.92,b[1]],[b[0]-W*.92,b[1]]];const F=L.map(([x,z])=>[x,-d,z]),B=L.map(([x,z])=>[x,d,z]);s.quad(F[0],F[1],F[2],F[3],BI);s.quad(B[1],B[0],B[3],B[2],BI);for(let i=0;i<4;i++){const j=(i+1)%4;s.quad(F[j],F[i],B[i],B[j],i===2?BI:BIS);}}
-  for(const r of[-1,1])s.roura([[r*.95,d,2.6],[r*1.15,1.5,-.1]],.05,[9,112,84,58],6);},DOBY.v);
+ postav(s=>{const d=.21,H=4.3,N=1.48,VB=[0,224,221,212],VS=[0,196,192,182],SP=[0,178,174,164],ven=z=>.45+.97*z/H,uvn=z=>.60*(z-N)/(H-N);
+  for(const r of[-1,1]){const q=(L,y)=>{const o=r*y>0?L:[...L].reverse();s.quad(...o.map(([x,z])=>[r*x,y,z]),VB);};for(const y of[-d,d]){q([[ven(0),-.3],[0,-.3],[0,N],[ven(N),N]],y);q([[ven(N),N],[0,N],[uvn(H),H],[ven(H),H]],y);}
+   const bok=(A,B,k,o)=>{const a=[[r*A[0],-d,A[1]],[r*A[0],d,A[1]],[r*B[0],d,B[1]],[r*B[0],-d,B[1]]];s.quad(...(r*o>0?a:a.reverse()),k);};bok([ven(0),-.3],[ven(H),H],VS,1);bok([0,N],[uvn(H),H],VS,-1);bok([uvn(H),H],[ven(H),H],VB,-1);
+   if(!maly)for(const z of[.72,1.46,2.18,2.90,3.62])for(const y of[-d-.004,d+.004]){const a=z>N?uvn(z):0,L=[[ven(z),z],[a,z],[a,z+.014],[ven(z),z+.014]],o=r*y>0?L:[...L].reverse();s.quad(...o.map(([x,h])=>[r*x,y,h]),SP);}}
+ },DOBY.v,undefined,MISTO_V);
  postav(spod,DOBY.spodek);postav(P2,DOBY.podst3);napis(DOBY.podst3,1.0,2.95,1.14,-.606,0);
- const k=(n,d,hl,h,t,o,j=1)=>KAR.push({n,x:X,y:Y,deg,hl,hw:hl,h,od:d[0],do_:d[1],j,poh:{x:X,y:Y,d:15,az:deg*-1,el:9,z:1.6},t,o});
+ const k=(n,d,hl,h,t,o,j=1,{x,y,deg:g}=MISTO)=>KAR.push({n,x,y,deg:g,hl,hw:hl,h,od:d[0],do_:d[1],j,poh:{x,y,d:15,az:g*-1,el:9,z:1.6},t,o});
  k('Keramická váza v parku',DOBY.vaza,1,3.2,'Než tu stál Masaryk, zdobila tohle místo pod kostelem velká keramická váza ze zdejší šamotové továrny. Stála na kamenném podstavci. Fotku jsme nenašli, tvar vázy i rok, kdy ji sem postavili, jsou odhad.','do roku 1930',2);
  k('Základní kámen pomníku',DOBY.kamen,1.1,.9,'Socha se do prezidentových osmdesátin nestihla. 9. března 1930 tu proto slavnostně položili aspoň základní kámen. Hotový pomník odhalili až 28. října téhož roku.','jaro a léto 1930');
- k('Veliké V',DOBY.v,1.4,4.4,'Masarykovu sochu odvezli 25. června 1940 brzy ráno. Na jejím místě se časem objevilo veliké V z lepenky, znamení, že Říše čeká vítězství. Nevyšlo jí to. Píše o něm kronika správce muzea, podoba a přesný rok jsou odhad.','asi 1941 až květen 1945',2);
+ k('Veliké V',DOBY.v,1.45,4.3,'Za okupace stálo v parku pod kostelem veliké světlé V, znamení, že Říše čeká vítězství. Nevyšlo jí to. Masarykovu sochu odvezli už 25. června 1940. Místo a tvar jsou podle dobové fotografie, výška a barva jsou odhad.','1941 až 1944',2,MISTO_V);
  k('Podstavec bez Masaryka',[DOBY.spodek[0],DOBY.podst3[1]],.9,3.1,'Podstavec se sem vrátil dřív než socha. Spodní část osadili 26. října 1990, horní s nápisem na jaře 1991. Na nového Masaryka čekal až do 7. září 1997.','1990 až 1997');}
 
-return {MISTO,pomnikTGM};})();
+return {MISTO,pomnikTGM,MISTO_V};})();
 const MOD_vybaveni=(()=>{"use strict";const BUDKA={x:-414.6,y:202.3,deg:23,od:1970,do_:1995},ALEGORIE={x:-56.6,y:51.0,deg:231.5,od:2026};
 const PI=Math.PI,RAD=PI/180;
 function vybaveni(S,{maly,stavitel,pridejCas,KAR}){const {THREE,hgt,lin,tOf}=S,nah=(i,k=0)=>{const v=Math.sin(i*12.9898+k*78.233)*43758.5453;return v-Math.floor(v);},mis=(X,Y,deg)=>{const c=Math.cos(deg*RAD),s=Math.sin(deg*RAD);return (u,v)=>[X+u*c-v*s,Y+u*s+v*c];};
