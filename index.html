@@ -167,7 +167,7 @@ dialog::backdrop{background:#07163799;backdrop-filter:blur(5px)}dialog[data-kind
  .foot{grid-template-columns:1fr;gap:1.65rem;padding-bottom:2rem}.footend{justify-content:flex-start;column-gap:1.5rem}footer{padding-block:2.4rem 1.4rem}
  .paper{padding:22px 18px 26px}.paper .entry{font-size:.97rem;gap:12px}.entry img{width:65px;height:54px}.logoLive{gap:.75rem;justify-content:flex-start}.logoLive .brand{width:100%;font-size:1.48rem}.logoLive .plain{margin:0}.logoLive .btn{padding:.6rem .9rem}
  .logoGrid button{padding-top:17px;font-size:.74rem}.logoGrid button .symbol{width:46px;height:46px}.logoGrid{gap:6px}
- .actions{gap:.8rem}#podpora .actions .plain{padding:.4rem 0}
+ .actions{gap:.8rem}#spoluprace .actions .plain{padding:.4rem 0}
 }
 @media(max-width:480px){
  .logoBtn span{display:none}.logoBtn{width:32px;justify-content:center}.hdrBtns{gap:5px}.head{width:94%}.topPlay{padding:.49rem .85rem}
@@ -192,6 +192,57 @@ dialog::backdrop{background:#07163799;backdrop-filter:blur(5px)}dialog[data-kind
  .logoGrid{grid-template-columns:repeat(2,1fr)}
  .intro .btn{font-size:.8rem;padding-inline:.53rem}
 }
+/* Podpora projektu */
+nav .navSupport{display:flex;align-items:center;gap:.37rem;color:var(--blue)}
+.support{display:grid;grid-template-columns:1.13fr 1fr;gap:1.7rem clamp(42px,6.1vw,96px)}
+.supportIntro h2{max-width:16ch}
+.support p{font-size:clamp(1rem,1.18vw,1.14rem);line-height:1.62;margin-top:1rem}
+.supportMore p{margin-top:.62rem}.supportMore p+h3{margin-top:1.6rem}
+.supportMore h3{font-size:clamp(1.38rem,1.82vw,1.82rem)}
+.supportMore p a{font-weight:600;color:var(--blue);text-decoration-thickness:1px;text-underline-offset:3px;text-decoration-line:underline}
+.supportMore p a:hover{color:#102f95}
+.shareLinks{margin-top:1rem;display:flex;align-items:center;flex-wrap:wrap;gap:.25rem 1.15rem;font-size:.94rem}
+.shareLinks .plain{gap:.38rem}
+#copyStatus:not(:empty),#copyFallback:not([hidden]){display:block;color:var(--blue);font-size:.94rem;margin-top:.85rem}
+#copyFallback input{display:block;width:min(100%,21rem);margin-top:.4rem;padding:.6rem;font-size:1rem;border:1px solid var(--line);border-radius:8px}
+.payment{grid-area:1/2/3/3;align-self:center;background:white;border-radius:22px;border:1px solid var(--line);padding:clamp(25px,2.4vw,40px);text-align:center;box-shadow:0 12px 38px #1231790a;min-width:0}
+.payment h3{font-size:clamp(1.55rem,2.1vw,1.98rem)}
+.amounts{display:grid;grid-template-columns:repeat(3,1fr) 1.53fr;min-width:0;gap:7px;padding:0;border:0;margin:1.35rem 0 .65rem}
+.amounts label{display:flex;position:relative;cursor:pointer}
+.amounts input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0}
+.amounts span{display:flex;align-items:center;justify-content:center;flex:1;background:white;color:var(--ink);border:1px solid #bccde8;border-radius:11px;min-height:44px;font-size:.94rem;font-weight:650;line-height:1.2;padding:.42rem .28rem}
+.amounts label:hover span{background:var(--pale);border-color:#7d9de4}
+.amounts input:checked+span{background:var(--blue);border-color:var(--blue);color:white}
+.amounts input:focus-visible+span{outline:3px solid #477bf2;outline-offset:3px}
+.qrInfo img{width:min(205px,100%);height:auto;aspect-ratio:1;margin:auto;image-rendering:pixelated}
+.qrInfo strong{font-size:1.25rem}.payment p{font-size:.97rem;line-height:1.48;margin:.25rem auto 0}
+.payment #saveCode{margin-top:.65rem}
+.payment .onPhone{margin-top:1rem;padding-top:1.1rem;border-top:1px solid var(--line);font-size:.9rem}
+.thanks{grid-column:1/-1;display:flex;gap:1rem 2rem;align-items:center;justify-content:space-between;margin-top:.5rem;padding-top:1.55rem;border-top:1px solid #cddbf1}
+.thanks p{font-size:.95rem;max-width:80ch;margin:0}.thanks .plain{white-space:nowrap;flex-shrink:0}
+footer{background:var(--pale)}
+@media(min-width:961px) and (max-width:1240px){
+ .head{width:95%;gap:8px}.head .brand{font-size:1.2rem}
+ nav{gap:clamp(.65rem,1.19vw,1rem)}nav a,.logoBtn{font-size:.87rem}
+ .hdrBtns{gap:10px}.topPlay{padding:.48rem 1rem}.logoBtn svg:last-child{display:none}
+}
+@media(min-width:961px) and (max-width:1040px){
+ .logoBtn span{display:none}.logoBtn{width:33px;justify-content:center}
+}
+@media(max-width:1110px){
+ .support{column-gap:2.5rem}.payment{padding:24px}.amounts span{font-size:.895rem}
+}
+@media(max-width:960px){
+ .support{grid-template-columns:1fr;row-gap:2rem}.supportIntro h2{max-width:none}
+ .payment{grid-area:auto;width:min(100%,550px);justify-self:center}
+ .thanks{display:block}.thanks .plain{margin-top:1rem}
+}
+@media(max-width:490px){
+ .payment{padding:23px 15px;border-radius:17px}
+ .amounts{grid-template-columns:1fr 1fr;margin-top:1.1rem}
+ .payment .onPhone{font-size:.89rem}.shareLinks{gap:.4rem 1rem}
+ .supportIntro h2{max-width:16ch}
+}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
@@ -201,7 +252,7 @@ dialog::backdrop{background:#07163799;backdrop-filter:blur(5px)}dialog[data-kind
  <div class="wrap head">
   <a class="brand" href="#uvod"><span class="znak"><svg xmlns="http://www.w3.org/2000/svg" class="symbol" viewBox="0 0 100 100" aria-hidden="true"><path fill="#254dc3" fill-rule="evenodd" d="M50 4 89 16V52Q89 81 50 97Q11 81 11 52V16Z"/><path fill="#ffffff" fill-rule="evenodd" d="M22 48 30 30 35 42 50 18 65 42 70 30 78 48ZM28 52H72V69L60 79V68Q60 60 50 56Q40 60 40 68V79L28 69Z"/></svg></span><span>Rakovník <i>v čase</i></span></a>
   <nav id="nav" aria-label="Hlavní nabídka">
-   <a href="#o-hre">O hře</a><a href="#novinky">Novinky ze hry</a><a href="#skoly">Pro školy</a><a href="#podpora">Spolupráce</a><a href="#tipy">Tipy</a><a href="#kontakt">Kontakt</a>
+   <a href="#o-hre">O hře</a><a href="#novinky">Novinky ze hry</a><a href="#skoly">Pro školy</a><a href="#spoluprace">Spolupráce</a><a href="#podpora" class="navSupport"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21S2 14 2 8a5.5 5.5 0 0 1 10-3 5.5 5.5 0 0 1 10 3c0 6-10 13-10 13Z"/></svg>Podpořit projekt</a><a href="#tipy">Tipy</a><a href="#kontakt">Kontakt</a>
   </nav>
   <div class="hdrBtns">
    <button class="logoBtn" data-act="logos" aria-haspopup="dialog" aria-label="Vybrat logo"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 21a9 9 0 1 1 8-11c1 6-7 2-7 6 0 2 3 5-1 5Z"/><circle cx="7" cy="12" r=".8"/><circle cx="10" cy="8" r=".8"/><circle cx="15" cy="8" r=".8"/></svg><span>Loga</span><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
@@ -303,7 +354,7 @@ dialog::backdrop{background:#07163799;backdrop-filter:blur(5px)}dialog[data-kind
    </div>
   </div>
  </section>
- <section class="block" id="podpora">
+ <section class="block" id="spoluprace">
   <div class="wrap split reverse">
    <div>
     <div class="label">Zapojte se do vývoje</div>
@@ -311,7 +362,7 @@ dialog::backdrop{background:#07163799;backdrop-filter:blur(5px)}dialog[data-kind
     <p>Chybí u vašeho domu průchod? Pamatujete si, jak vypadala výloha, kterou už dnes na náměstí nenajdete? Právě takové podrobnosti pomáhají zpřesnit současnou i historickou podobu Rakovníka.</p>
     <p>Na mapě zvolte <strong>Přidat připomínku k modelu</strong>, označte místo a uveďte rok. Popište, co byste změnili. Pokud máte dobovou fotografii, můžete ji přiložit. K odeslání potřebujete ověřený e-mail.</p>
     <p>Každý podnět si projdu a porovnám ho s dostupnými podklady.</p>
-    <div class="actions"><a class="btn primary" href="/mapa"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0"/><circle cx="12" cy="10" r="2.7"/></svg>Najít místo na mapě</a><a href="/uvod#podpora" class="plain"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21S2 14 2 8a5.5 5.5 0 0 1 10-3 5.5 5.5 0 0 1 10 3c0 6-10 13-10 13Z"/></svg>Podpořit projekt</a></div>
+    <div class="actions"><a class="btn primary" href="/mapa"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0"/><circle cx="12" cy="10" r="2.7"/></svg>Najít místo na mapě</a><a href="#podpora" class="plain"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21S2 14 2 8a5.5 5.5 0 0 1 10-3 5.5 5.5 0 0 1 10 3c0 6-10 13-10 13Z"/></svg>Podpořit projekt</a></div>
    </div>
    <figure><img loading="lazy" decoding="async" data-key="morak" alt="Podvečer nad Mariánským sloupem"><figcaption>Husovo náměstí za podvečerního světla ve hře.</figcaption></figure>
   </div>
@@ -320,14 +371,54 @@ dialog::backdrop{background:#07163799;backdrop-filter:blur(5px)}dialog[data-kind
    <div>
     <div class="label">Pro firmy a živnostníky</div>
     <h2>Kam zavede hráče <em>další stopa?</em></h2>
-    <p>Třeba k vám do prodejny. Hráč si může vyzvednout zásilku, promluvit s prodavačem nebo koupit předmět, který potřebuje k dalšímu úkolu. Do příběhu můžeme zapojit i službu, kterou nabízíte.</p>
+    <p>Třeba k vám do prodejny nebo do restaurace. Hráč si u vás může vyzvednout zásilku, promluvit s prodavačem, nakoupit si nebo si dát něco k jídlu. Do příběhu můžeme zapojit i službu, kterou nabízíte.</p>
     <p>Podle vašich podkladů mohu vymodelovat průčelí, výlohu i interiér. Z virtuální prodejny může vést odkaz přímo na váš web. Společně můžeme připravit také jednorázovou akci ve hře.</p>
-    <p>Ozvěte se mi s nápadem, co by u vás hráči mohli zažít.</p>
+    <p>Ozvěte se mi s nápadem, co by u vás hráči mohli zažít, a já vám pomohu s jeho realizací.</p>
     <div class="addresses"><a href="mailto:daniel.jakubsky@gmail.com"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/></svg>daniel.jakubsky@gmail.com</a><a href="tel:+420721703819"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3H4Q2 3 3 8c2 7 6 11 13 13 5 1 5-1 5-1v-4l-5-2-2 2q-4-1-6-6l2-2-2-5Z"/></svg>+420 721 703 819</a></div>
    </div>
   </div>
  </section>
- <section class="block tint" id="tipy">
+ <section class="block tint" id="podpora" aria-labelledby="podpora-nadpis">
+  <div class="wrap support">
+   <div class="supportIntro">
+    <div class="label">Podpořit projekt</div>
+    <h2 id="podpora-nadpis">Pomozte mi oživit <em>Rakovník</em></h2>
+    <p>Rakovník v čase tvořím ve volném čase a chci, aby hra zůstala pro všechny zdarma. Než do ní přidám dům, který už dávno nestojí, hledám na starých mapách jeho půdorys a na fotografiích počítám okna.</p>
+    <p>Vaše příspěvky mi pomohou rozšířit model o další ulice, zpřesnit podobu zaniklých domů a připravit nové příběhy z dějin města.</p>
+   </div>
+   <aside class="payment" aria-labelledby="prispevek">
+    <h3 id="prispevek">Dobrovolný příspěvek</h3>
+    <fieldset class="amounts"><legend class="sr">Výše příspěvku</legend>
+     <label><input type="radio" name="prispevek" value="50" data-qr="data:image/png;base64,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"><span>50 Kč</span></label><label><input type="radio" name="prispevek" value="100" checked data-qr="data:image/png;base64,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"><span>100 Kč</span></label><label><input type="radio" name="prispevek" value="200" data-qr="data:image/png;base64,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"><span>200 Kč</span></label><label><input type="radio" name="prispevek" value="0" data-qr="data:image/png;base64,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"><span>Vlastní částka</span></label>
+    </fieldset>
+    <div class="qrInfo" aria-live="polite" aria-atomic="true">
+     <img width="205" height="205" id="paymentCode" alt="Platební QR kód na 100 Kč" src="data:image/png;base64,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">
+     <strong id="contribution">100 Kč</strong>
+     <p id="bankHelp">Načtěte kód v aplikaci své banky.</p>
+    </div>
+    <a class="plain" id="saveCode" href="data:image/png;base64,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" download="Rakovnik-v-case-100-Kc.png"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>Uložit QR kód</a>
+    <p class="onPhone">Na telefonu si kód uložte nebo pořiďte snímek obrazovky. Pokud to vaše bankovní aplikace umožňuje, načtěte obrázek z galerie.</p>
+   </aside>
+   <div class="supportMore">
+    <h3>Máte doma starou fotografii?</h3>
+    <p>I na rodinném snímku může být v pozadí výloha nebo průjezd, který už dnes v ulici nenajdete. <a href="mailto:daniel.jakubsky@gmail.com?subject=Fotografie%20Rakovn%C3%ADka">Pošlete mi fotografii</a> s názvem místa a přibližným rokem pořízení. Změnu můžete navrhnout i přes <a href="#spoluprace">Připomínky k okolí</a>.</p>
+    <h3>Pošlete hru dál</h3>
+    <p>Znáte někoho, kdo si pamatuje Rakovník jinak? Pošlete mu odkaz na hru. Třeba pozná i dům, o kterém zatím víme jen málo.</p>
+    <div class="shareLinks">
+     <button id="copySite" class="plain"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7L12 5M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7L12 19"/></svg>Kopírovat odkaz</button>
+     <a class="plain" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Frakovnikvcase.cz%2F" target="_blank" rel="noopener noreferrer" aria-label="Sdílet hru na Facebooku"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M14 22v-9h3l.6-3.6H14V7q0-2 2-2h2V2l-3-.3Q10 1.7 10 7v2.4H7V13h3v9Z"/></svg>Facebook</a>
+     <a class="plain" download="Rakovnik-v-case.jpg" href="/husovo-namesti.jpg"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.8" r=".45"/></svg>Snímek pro Instagram</a>
+    </div>
+    <div id="copyStatus" role="status"></div>
+    <label id="copyFallback" hidden>Odkaz ke zkopírování<input type="text" readonly value="https://rakovnikvcase.cz/"></label>
+   </div>
+   <div class="thanks">
+    <p><strong>Děkuji všem, kdo hře pomáhají.</strong> Zvlášť děkuji Jiřímu Petrbokovi, který ověřuje průběh historických událostí i někdejší podobu památek.</p>
+    <a href="https://www.danieljakubsky.cz/" target="_blank" rel="noopener" class="plain">Daniel Jakubský <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+   </div>
+  </div>
+ </section>
+ <section class="block" id="tipy">
   <div class="wrap split guide">
    <div><div class="label">Tipy pro hráče</div><h2>První kroky <em>ve hře</em></h2>
     <p>Vyberte si postavu a jméno. U Mariánského sloupu můžete Ludmile nabídnout pomoc hned, nebo se nejdřív projít po městě a vrátit se k ní později.</p>
@@ -344,7 +435,7 @@ dialog::backdrop{background:#07163799;backdrop-filter:blur(5px)}dialog[data-kind
    <div><h3>Kontakt</h3><div class="addresses"><a href="mailto:daniel.jakubsky@gmail.com"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/></svg>daniel.jakubsky@gmail.com</a><a href="tel:+420721703819"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3H4Q2 3 3 8c2 7 6 11 13 13 5 1 5-1 5-1v-4l-5-2-2 2q-4-1-6-6l2-2-2-5Z"/></svg>+420 721 703 819</a></div></div>
    <div><h3>Sociální sítě</h3><div class="networks"><span><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M14 22v-9h3l.6-3.6H14V7q0-2 2-2h2V2l-3-.3Q10 1.7 10 7v2.4H7V13h3v9Z"/></svg> Facebook</span><span><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.8" r=".45"/></svg> Instagram</span><span><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="m10 9 5 3-5 3z" fill="currentColor"/></svg> YouTube</span></div><p>Profily připravujeme.</p></div>
   </div>
-  <div class="footend"><button data-act="about">O projektu a zdrojích</button><a href="#podnikatele">Pro podnikatele</a><button data-act="logos">Výběr loga</button><a href="#uvod">Zpět nahoru ↑</a></div>
+  <div class="footend"><button data-act="about">O projektu a zdrojích</button><a href="#podnikatele">Pro podnikatele</a><a href="#podpora">Podpořit projekt</a><button data-act="logos">Výběr loga</button><a href="#uvod">Zpět nahoru ↑</a></div>
  </div>
 </footer>
 <dialog id="detail" aria-labelledby="dialogTitle"><button class="round close" aria-label="Zavřít" data-act="close"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l14 14m0-14L5 19"/></svg></button><div id="panel"></div></dialog>
@@ -473,6 +564,7 @@ const paths={
 };
 const icon=(name,size=20)=>`<svg aria-hidden="true" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${paths[name]}</svg>`;
 Object.assign(paths,{
+ download:'<path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/>',
  pause:'<path d="M8 5v14m8-14v14" stroke-width="4"/>',
  arrow:'<path d="M4 12h16m-7-7 7 7-7 7"/>',
  map:'<path d="m2 6 6-3 8 3 6-3v15l-6 3-8-3-6 3zM8 3v15m8-12v15"/>',
@@ -586,6 +678,35 @@ function split(){
  divider.setAttribute('aria-valuetext','Rok 1841 zabírá '+n+' %, rok 2027 zbývajících '+(100-n)+' %.');
 }
 divider.addEventListener('input',split);split();
+// Částku vždy určuje stejný výběr pro náhled i uložený obrázek.
+function showPayment(){
+ const amount=$('input[name="prispevek"]:checked');
+ const value=Number(amount.value);
+ const label=value?value+' Kč':'Vlastní částka';
+ const code=$('#paymentCode');
+ code.src=amount.dataset.qr;
+ code.alt=value?'Platební QR kód na '+label:'Platební QR kód s vlastní částkou';
+ $('#saveCode').href=amount.dataset.qr;
+ $('#saveCode').download='Rakovnik-v-case-'+(value?value+'-Kc':'vlastni-castka')+'.png';
+ $('#contribution').textContent=label;
+ $('#bankHelp').textContent=value?'Načtěte kód v aplikaci své banky.':'Po načtení kódu zadejte v bankovní aplikaci částku podle svého uvážení.';
+}
+$('.amounts').addEventListener('change',showPayment);
+window.addEventListener('pageshow',showPayment);
+showPayment();
+$('#copySite').addEventListener('click',async()=>{
+ const manual=$('#copyFallback'),field=manual.querySelector('input'),status=$('#copyStatus');
+ manual.hidden=true;
+ status.textContent='';
+ try{
+  await navigator.clipboard.writeText(field.value);
+  status.textContent='Odkaz na hru je ve schránce.';
+ }catch{
+  manual.hidden=false;
+  field.focus();
+  field.select();
+ }
+});
 const menu=$('#menu');
 function menuOpen(on){
  $('#nav').classList.toggle('on',on);
