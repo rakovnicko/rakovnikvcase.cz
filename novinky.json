@@ -1,6 +1,18 @@
 [
  {
   "dne": "2027-01-01",
+  "cas": "13:33",
+  "nazev": "Dvanáct milníků města a nový mluvený úvod",
+  "body": [
+   "Úvodní stránka projde dvanáct milníků od roku 1119 do dneška, například povýšení na město, městský erb, královské město, bitvu u Rakovníka, železnici nebo Ottovo mýdlo. Každý má vlastní pečeť a stránka má novou hudbu.",
+   "Hra začíná novým mluveným úvodem. Město kolem tebe projde mlhou roku 1620, povodní i nocí výbuchu v Dělnickém domě.",
+   "Milníky jsou i ve hře: jako zlaté body na časové ose, na mapě s kartou a šipkami na předchozí a další a v nabídce Události.",
+   "Kdo přijde do města v roce milníku, získá 20 XP. Přehled je v pasu na kartě Místa.",
+   "Pruh s XP už není na mapě, zůstal jen při procházce pod mapkou."
+  ]
+ },
+ {
+  "dne": "2027-01-01",
   "cas": "11:06",
   "nazev": "Dukelských hrdinů, Jilská a nový film o pomníku",
   "body": [
