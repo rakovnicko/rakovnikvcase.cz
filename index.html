@@ -243,6 +243,23 @@ footer{background:var(--pale)}
  .payment .onPhone{font-size:.89rem}.shareLinks{gap:.4rem 1rem}
  .supportIntro h2{max-width:16ch}
 }
+.instructions{display:grid;gap:1.2rem;padding:.1rem 0 1.45rem}
+.device h3{display:flex;align-items:center;gap:.48rem;color:var(--blue);font-family:inherit;font-weight:700;font-size:1rem;line-height:1.35;letter-spacing:0;margin:0 0 .88rem}
+.device dl{display:grid;margin:0;gap:.8rem}
+.device dl>div{display:grid;align-items:baseline;grid-template-columns:8.6rem minmax(0,1fr);gap:.45rem}
+.device dt{font-size:.93rem;font-weight:650}
+.device dd{margin:0;line-height:1.5;color:var(--muted)}
+.device kbd{display:inline-block;font:600 .85rem/1.45 system-ui,sans-serif;color:var(--ink);border:1px solid #c5d3eb;background:#f4f8ff;box-shadow:0 1px 0 #c5d3eb;border-radius:5px;text-align:center;padding:1px .4rem;min-width:1.65rem}
+.instructions .device:last-child{border-top:1px solid var(--line);padding-top:1.15rem}
+@media(max-width:700px),(hover:none) and (pointer:coarse){
+ .instructions .mobile{order:-1}
+ .instructions .device:last-child{border:0;padding:0}
+ .instructions .pc{border-top:1px solid var(--line);padding-top:1.15rem}
+}
+@media(max-width:540px){
+ .device dl>div{grid-template-columns:1fr;gap:.14rem}
+ .device dl{gap:.9rem}.device kbd{margin-bottom:.28rem}
+}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
@@ -383,7 +400,8 @@ footer{background:var(--pale)}
    <div class="supportIntro">
     <div class="label">Podpořit projekt</div>
     <h2 id="podpora-nadpis">Pomozte mi oživit <em>Rakovník</em></h2>
-    <p>Rakovník v čase tvořím ve volném čase a chci, aby hra zůstala pro všechny zdarma. Než do ní přidám dům, který už dávno nestojí, hledám na starých mapách jeho půdorys a na fotografiích počítám okna.</p>
+    <p>Rakovník v čase tvořím ve volném čase a chci, aby hra zůstala pro všechny zdarma.</p>
+    <p>Než do hry vrátíme dům, který už dávno nestojí, dohledáváme dobové fotografie, staré mapy a záznamy o jeho historii. Zjišťujeme třeba, kde býval vchod nebo jaký nápis visel nad výlohou.</p>
     <p>Vaše příspěvky mi pomohou rozšířit model o další ulice, zpřesnit podobu zaniklých domů a připravit nové příběhy z dějin města.</p>
    </div>
    <aside class="payment" aria-labelledby="prispevek">
@@ -564,6 +582,7 @@ const paths={
 };
 const icon=(name,size=20)=>`<svg aria-hidden="true" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${paths[name]}</svg>`;
 Object.assign(paths,{
+ mobile:'<rect x="5.5" y="2" width="13" height="20" rx="2.6"/><path d="M10 18.5h4"/>',
  download:'<path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/>',
  pause:'<path d="M8 5v14m8-14v14" stroke-width="4"/>',
  arrow:'<path d="M4 12h16m-7-7 7 7-7 7"/>',
@@ -591,9 +610,34 @@ const photos=[
  ['heir','U vánočního stromu před radnicí'],
  ['church','Cesta ke kostelu svatého Bartoloměje']
 ];
+const keys=(...names)=>names.map(n=>'<kbd>'+n+'</kbd>').join(' ');
 const tips=[
- ['Jak se pohybovat po mapě?', 'Táhněte myší. Kolečkem si přiblížíte vybraný dům, dvojklikem se k němu přesunete. Pro otáčení při tažení podržte Shift nebo pravé tlačítko myši. Na telefonu použijte dva prsty.'],
- ['Jak se dostanu z mapy do ulic?', 'Vyberte místo a zvolte Projít se městem. Na počítači jděte šipkami nebo klávesami W, A, S, D. Když přidržíte Shift, poběžíte. Na telefonu se levým palcem pohybujete a pravým se rozhlížíte.'],
+ ['Jak ovládat postavu ve městě?', {
+  pc:[
+   [keys('W','A','S','D'),'Klávesami W a S jdete vpřed a vzad, klávesami A a D měníte směr. Použít můžete i šipky.'],
+   ['Myš','Podržte levé tlačítko a pohybem myši se rozhlédněte. S pravým tlačítkem otočíte i postavu.'],
+   [keys('Shift'),'Když při chůzi podržíte Shift, rozběhnete se.'],
+   [keys('Mezerník'),'Stisknutím vyskočíte.'],
+   [keys('F'),'Provedete nabízenou akci, například otevřete dveře.']
+  ],
+  mobile:[
+   ['Vlevo dole','Levým palcem ovládejte joystick. Čím dál ho posunete od středu, tím rychleji se postava pohybuje.'],
+   ['Vpravo','Pohybem pravého palce po displeji se rozhlédnete.'],
+   ['Běh a skok','Vpravo dole klepněte na <strong>Běh</strong>. Dalším klepnutím ho vypnete. Šipkou nahoru vyskočíte.'],
+   ['Další akce','Když se u postavy nebo dveří objeví nabídka, klepněte na požadovanou akci.']
+  ]
+ }],
+ ['Jak se pohybovat po mapě a přejít do ulic?', {
+  pc:[
+   ['Myš','Tažením posunete mapu, kolečkem ji přiblížíte nebo oddálíte. Dvojklikem se přesunete blíž k vybranému domu.'],
+   ['Otáčení','Při tažení myší držte '+keys('Shift')+' nebo pravé tlačítko myši.']
+  ],
+  mobile:[
+   ['Jeden prst','Tažením posunete mapu. Klepnutím vyberete dům.'],
+   ['Dva prsty','Roztažením prstů mapu přiblížíte, sevřením ji oddálíte. Pootočením prstů změníte směr pohledu.']
+  ],
+  end:'Chcete se vydat do ulic? Vyberte na mapě místo a zvolte <strong>Projít se městem</strong>.'
+ }],
  ['Mohu se projít bez mise?', 'Ano. Na mapě si vyberte místo i rok a přepněte na chůzi. Pokud už jste u Ludmily, můžete jí říct „Pomůžu ti později“. Počká na vás u Mariánského sloupu.'],
  ['Jak se vrátím do minulosti?', 'Na časové ose vyberte rok. Mezerníkem spustíte plynutí času a uvidíte, jak se město rozrůstá. Tlačítko Dnes vás vrátí do současnosti.'],
  ['Jak získám další úroveň?', 'Otevřete Rakovnický pas u ukazatele úrovně. Uvidíte, která místa vám chybějí i kolik zkušeností potřebujete. U památky se přibližte ke vchodu, zapište ji do pasu a zkuste odpovědět na otázku. Nejvíc bodů získáte za dokončené mise.'],
@@ -606,7 +650,13 @@ const quiz=[
  ['Ze kterého roku pochází mapa stabilního katastru použitá pro model Rakovníka?',['1620','1908','1841'],2,'Na mapě z roku 1841 jsou vidět půdorysy domů. Jak vypadaly jejich fasády, z ní samotné nevyčteme.']
 ];
 const entry=p=>`<button class="entry" data-post="${safe(p.id)}">${cover(p,false)}<span><small>${safe(p.obdobi)}</small>${safe(p.nadpis)}</span>${icon('right',17)}</button>`;
-$('#tips').innerHTML=tips.map(([q,a])=>`<details><summary>${q}${icon('plus',18)}</summary><p>${a}</p></details>`).join('');
+function tipAnswer(a){
+ if(typeof a==='string')return '<p>'+safe(a)+'</p>';
+ const device=(type,title,symbol)=>'<div class="device '+type+'"><h3>'+icon(symbol,19)+title+'</h3><dl>'+
+  a[type].map(([key,text])=>'<div><dt>'+key+'</dt><dd>'+text+'</dd></div>').join('')+'</dl></div>';
+ return '<div class="instructions">'+device('pc','Na počítači','screen')+device('mobile','Na telefonu','mobile')+'</div>'+(a.end?'<p>'+a.end+'</p>':'');
+}
+$('#tips').innerHTML=tips.map(([q,a])=>`<details><summary>${q}${icon('plus',18)}</summary>${tipAnswer(a)}</details>`).join('');
 $('#galerie').innerHTML=photos.map(([k,a],i)=>`<button data-photo="${i}" aria-label="Zvětšit snímek. ${a}">${img(k,a)}${icon('photo',19)}</button>`).join('');
 $('#articles').innerHTML=archive.slice(0,3).map(p=>`<article><button data-post="${safe(p.id)}"><div class="cover">${cover(p)}</div><small>${safe(p.obdobi)}</small><h3>${safe(p.nadpis)}</h3><p>${safe(p.popisek)}</p></button></article>`).join('');
 
