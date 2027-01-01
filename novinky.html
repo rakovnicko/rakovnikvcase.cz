@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="cs"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Novinky ve hře | Rakovník v čase</title>
+<meta name="description" content="Co je nového ve hře Rakovník v čase. Přehled všech aktualizací s datem a časem spuštění."><link rel="canonical" href="https://rakovnikvcase.cz/novinky"><link rel="icon" href="ikona.svg" type="image/svg+xml">
+<style>*{box-sizing:border-box}body{margin:0;background:#e9ebe4;color:#18202e;font:17px/1.55 "Avenir Next","Segoe UI",system-ui,sans-serif}main{max-width:720px;margin:0 auto;padding:28px 16px 56px}h1{font:600 clamp(30px,6vw,42px)/1.15 Literata,Georgia,serif;margin:18px 0 6px}h2{font:600 22px/1.3 Literata,Georgia,serif;margin:0;text-wrap:balance}.uvod{margin:0 0 24px;color:#4f596b}nav{display:flex;flex-wrap:wrap;gap:4px 20px}a{color:#2546a8;font-weight:600}nav a{display:inline-flex;align-items:center;min-height:44px}article{background:#fff;border-radius:18px;padding:20px 22px;margin:0 0 14px}time{display:block;color:#4f596b;font-size:15px;margin:2px 0 10px}ul{margin:0;padding-left:20px}li{margin:5px 0}:focus-visible{outline:3px solid #2546a8;outline-offset:3px}button{min-height:50px;padding:0 22px;border:0;border-radius:14px;background:#2546a8;color:#fff;font:inherit;font-weight:700;cursor:pointer}</style></head>
+<body><main><nav aria-label="Web"><a href="./">Úvodní stránka</a><a href="uvod">Otevřít hru</a></nav><h1>Novinky ve hře</h1><p class="uvod">Co v Rakovníku v čase přibylo a kdy.</p><div id="n" aria-live="polite"><p>Načítám novinky…</p></div><button id="d" type="button" hidden>Ukázat starší novinky</button></main>
+<script>
+(async()=>{const $=i=>document.getElementById(i),n=$('n'),e=(t,x,...d)=>{const o=document.createElement(t);if(x)o.textContent=x;o.append(...d);return o;};
+ // čas spuštění zapisuje web Návštěvnost ve chvíli, kdy novinku poprvé uvidí naživo; bez něj zůstane čas z novinky
+ const cas=fetch('https://danieljakubsky.cz/navstevnost/api/novinky-zive',{signal:AbortSignal.timeout(4000)}).then(r=>r.json()).then(j=>j.zive||{}).catch(()=>({}));
+ let L;try{const r=await fetch('novinky.json',{cache:'no-cache'});if(!r.ok)throw 0;L=await r.json();}catch{n.replaceChildren(e('p','Novinky se nepodařilo načíst. Zkuste stránku za chvíli obnovit.'));return;}
+ const Z=await cas,V={timeZone:'Europe/Prague',day:'numeric',month:'long',year:'numeric',hour:'numeric',minute:'2-digit'};let k=0;
+ const dal=()=>{for(const x of L.slice(k,k+10)){const z=Z[`${x.dne} ${x.cas||''}`.trim()],t=e('time');if(z){t.dateTime=z;t.textContent='Spuštěno '+new Date(z).toLocaleString('cs-CZ',V);}else{t.dateTime=x.dne;t.textContent='Spuštěno '+new Date(x.dne+'T12:00:00Z').toLocaleDateString('cs-CZ',{timeZone:'UTC',day:'numeric',month:'long',year:'numeric'})+(x.cas?' v '+x.cas:'');}
+  n.append(e('article','',e('h2',x.nazev),t,e('ul','',...x.body.map(b=>e('li',b)))));}k+=10;$('d').hidden=k>=L.length;};
+ n.replaceChildren();dal();$('d').onclick=dal;})();
+</script></body></html>
