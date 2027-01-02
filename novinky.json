@@ -1,6 +1,16 @@
 [
  {
   "dne": "2027-01-02",
+  "cas": "11:30",
+  "nazev": "Do batohu přibyly hodinky, lucerna a kočičí pamlsek",
+  "body": [
+   "Na náměstí u klenotnictví má stolek starý hodinář. Když mu správně odpovíš, dá ti kapesní hodinky. Ty na deset vteřin ukážou, co na tvém místě stálo před sto lety, a pak tě vrátí zpátky.",
+   "Lucernu dostaneš na konci mise o požáru kostela. V noci svítí na cestu a na šesti starých zdech ukáže vzkazy, které ve dne nejsou vidět. Znění vzkazů je vymyšlené, události se opravdu staly.",
+   "Pamlsky prodává lékárna. Po městě je pět koček, každá má své místo, a s pamlskem s tebou kousek půjdou. Šestou vylákáš z půdy v misi Velká voda."
+  ]
+ },
+ {
+  "dne": "2027-01-02",
   "cas": "09:05",
   "nazev": "Hudba se ve hře střídá",
   "body": [
