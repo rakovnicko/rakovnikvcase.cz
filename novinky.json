@@ -1,6 +1,44 @@
 [
  {
   "dne": "2027-01-02",
+  "cas": "09:05",
+  "nazev": "Hudba se ve hře střídá",
+  "body": [
+   "Ve volném světě hraje hudba. Vybírá se podle doby: píšťala, loutna, cembalo, valčík, cimbál, swing a další, celkem deset nových skladeb.",
+   "Jedna skladba hraje nejvýš čtyři minuty a pak plynule přejde do jiné. Platí to i v misích, tam je hudba o deset procent hlasitější."
+  ]
+ },
+ {
+  "dne": "2027-01-02",
+  "cas": "09:00",
+  "nazev": "Velká voda vede k Lubenské bráně",
+  "body": [
+   "Mise o povodni začíná v roce 1841 u stojící Lubenské brány. Promluvíš s branným, projdeš bránou a podíváš se na rybník za ní.",
+   "Předměstí má rozježděné cesty, dvorky, ploty, studnu, molo i husy. Po povodni leží všude bahno a na zdech je vidět, kam voda sahala.",
+   "Opravené místo, kde šlo po zatloukání hřebíků uvíznout v domě. Prověřené jsou i ostatní mise."
+  ]
+ },
+ {
+  "dne": "2027-01-02",
+  "cas": "08:55",
+  "nazev": "Batoh na věci",
+  "body": [
+   "Věci, které získáš, najdeš v batohu. Práskací kuličky si z něj vezmeš do ruky a hodíš, každá se dá použít jednou.",
+   "Když kulička třeskne u lidí, leknou se a něco ti k tomu řeknou."
+  ]
+ },
+ {
+  "dne": "2027-01-02",
+  "cas": "08:50",
+  "nazev": "Retro: vypni DJ hudbu a dej si rum s kolou",
+  "body": [
+   "DJ se dá říct, že se to nedá poslouchat, a pak mu hudbu vypnout. Klub ztichne a nikdo nebude mít radost.",
+   "U baru si popovídáš se servírkou a dáš si rum s kolou. Pivo nevedou.",
+   "Vchod do klubu má novou podobu."
+  ]
+ },
+ {
+  "dne": "2027-01-02",
   "cas": "07:20",
   "nazev": "Hudba se při řeči ztiší",
   "body": [
