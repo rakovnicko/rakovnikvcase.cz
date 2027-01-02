@@ -1,6 +1,17 @@
 [
  {
   "dne": "2027-01-02",
+  "cas": "13:47",
+  "nazev": "Krtek na kole, lasička a cesta k misi na mapce",
+  "body": [
+   "Kolem potoka jezdí Krtek. Jeho okruh vede od Billy kolem Aquaparku přes most do parku a podél vody k druhému mostu. Když k němu přijdeš, zastaví a dá se s tebou do řeči.",
+   "Na břehu pod stezkou v parku má noru lasička. Je plachá, takže k ní jdi pomalu.",
+   "Mapka ukazuje modrou čarou cestu k místu, kam tě mise posílá. Platí to i tehdy, když misi hraješ znovu.",
+   "Servírka v Retru po dvou drincích další nenalije. Informace o prodejně Coop se už uvnitř klubu neukazují."
+  ]
+ },
+ {
+  "dne": "2027-01-02",
   "cas": "12:00",
   "nazev": "Přirozenější běh a zvuky podle místa",
   "body": [
