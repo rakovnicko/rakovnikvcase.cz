@@ -1,6 +1,15 @@
 [
  {
   "dne": "2027-01-02",
+  "cas": "07:20",
+  "nazev": "Hudba se při řeči ztiší",
+  "body": [
+   "Když někdo ve hře mluví, hudba na pozadí klesne na polovinu. Po poslední větě se plynule vrátí.",
+   "Platí to v Retru, v kavárně, v kostele, na plese, u jógy i v misích."
+  ]
+ },
+ {
+  "dne": "2027-01-02",
   "cas": "07:15",
   "nazev": "Jarda v Retru mluví nahlas",
   "body": [
